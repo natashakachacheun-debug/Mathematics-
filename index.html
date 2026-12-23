@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Study Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #fff3b8;
+      --accent: #e59ab8;
+      --bg: #f6f2ff;
+      --text: #474747;
+      --card: #ffffff;
+      --font: 'Noto Sans Thai', 'Inter', sans-serif;
+      --border: #e8def5;
+      --soft: #fdf8ff;
+      --ok: #1f8a5b;
+      --bad: #c93b5b;
+      --shadow: 0 10px 30px rgba(173, 152, 214, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: linear-gradient(135deg, #eef2ff 0%, #fdf2f8 48%, #f0fdf9 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #ffeef5 52%, #e8f5ff 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero h1 { margin: 0 0 4px; font-size: clamp(1.45rem, 3vw, 2.05rem); }
+    .hero p { margin: 0; opacity: 0.92; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tabs, .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, input, textarea, select {
+      font-family: inherit;
+      color: var(--text);
+    }
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    button:hover { transform: translateY(-1px); background: var(--soft); }
+    button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    button.primary {
+      background: var(--primary);
+      border-color: #e8df82;
+    }
+    button.danger {
+      background: #fff2f5;
+      border-color: #f3c4d0;
+      color: var(--bad);
+    }
+    .banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .grid .card:nth-child(4n+1) { background: #fffdf5; }
+    .grid .card:nth-child(4n+2) { background: #fff7fb; }
+    .grid .card:nth-child(4n+3) { background: #f5f9ff; }
+    .grid .card:nth-child(4n+4) { background: #f4fdf9; }
+    .badge {
+      display: inline-block;
+      background: var(--primary);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .grid .card:nth-child(4n+2) .badge { background: #ffd9e8; }
+    .grid .card:nth-child(4n+3) .badge { background: #dceaff; }
+    .grid .card:nth-child(4n+4) .badge { background: #d6f5e8; }
+    .pre { white-space: pre-line; margin: 6px 0 0; }
+    .choice {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 8px 0 0;
+      padding: 11px 14px;
+    }
+    .choice.ok { background: #e9f9f1; border-color: var(--ok); color: var(--ok); }
+    .choice.bad { background: #fdecef; border-color: var(--bad); color: var(--bad); }
+    .note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--soft);
+      font-size: 0.92rem;
+      white-space: pre-line;
+    }
+    .gacha-stage {
+      text-align: center;
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff8fc, #eef5ff, var(--primary));
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .owner-box label {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .owner-box input, .owner-box textarea, .owner-box select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 5px;
+      background: #fff;
+    }
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .color-grid input[type="color"] {
+      height: 42px;
+      padding: 3px;
+      cursor: pointer;
+    }
+    .sub-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: var(--soft);
+      margin-top: 10px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .muted { opacity: 0.78; font-size: 0.9rem; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2f2a2d;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <div class="pill" id="topicPill">หัวข้อที่ 1 • คณิตเพิ่มเติม</div>
+        <h1 id="siteTitle"></h1>
+        <p id="siteSubtitle"></p>
+      </div>
+      <div class="actions">
+        <button id="shareBtn" class="primary">แชร์ลิงก์ #s=</button>
+        <button id="ownerToggleBtn">โหมดเจ้าของ</button>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs" id="modeTabs">
+        <button data-mode="summary" class="active">สรุปบทเรียน</button>
+        <button data-mode="quiz">ควิซ</button>
+        <button data-mode="gacha">กาชา</button>
+        <button data-mode="exam">แนวข้อสอบ</button>
+      </div>
+      <div class="muted" id="scoreSummary"></div>
+    </div>
+
+    <div class="banner" id="welcomeBanner"></div>
+    <main id="appView"></main>
+    <section id="ownerPanel" class="card owner-box" style="display:none;"></section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "math_study_hub_extra_v1";
+    const DEFAULT_PIN = "1234";
+
+    const INITIAL_DATA = {
+      siteTitle: "คณิตศาสตร์เพิ่มเติม 🏡💭💖",
+      siteSubtitle: "ฟังก์ชัน สมบัติของฟังก์ชัน และภาคตัดกรวย ⋆. 𐙚 ̊",
+      topics: ["หัวข้อที่ 1"],
+      activeTopic: "หัวข้อที่ 1",
+      ownerPin: DEFAULT_PIN,
+      theme: {
+        primary: "#fff3b8",
+        accent: "#e59ab8",
+        bg: "#f6f2ff",
+        text: "#474747",
+        card: "#ffffff",
+        font: "'Noto Sans Thai', 'Inter', sans-serif",
+        bgImage: ""
+      },
+      topicData: {
+        "หัวข้อที่ 1": {
+          welcomeMessage: "พร้อมทบทวนคณิตเพิ่มเติมกันหรือยัง? 🫶🏻🪷🌟",
+          summaryCards: [
+            { badge: "จุดที่ 1 ✨", title: "1. ฟังก์ชันประกอบ", body: "(f∘g)(x) = f(g(x)) คือทำ g ก่อน แล้วทำ f\n(g∘f)(x) = g(f(x)) คือทำ f ก่อน แล้วทำ g\nลำดับการทำมีความสำคัญ สลับกันไม่ได้" },
+            { badge: "จุดที่ 2 🫶🏻", title: "2. ฟังก์ชันหนึ่งต่อหนึ่งและทั่วถึง", body: "1-1: สมาชิกตัวหน้าต่างกัน ต้องจับคู่กับตัวหลังที่ต่างกัน\nOnto: สมาชิกทุกตัวในเซต B ถูกจับคู่ครบ\nInto: มีสมาชิกบางตัวในเซต B ที่ไม่มีตัวใดจับคู่ถึง\n1-1และonto: เป็นทั้งหนึ่งต่อหนึ่งและทั่วถึง" },
+            { badge: "จุดที่ 3 🔍", title: "3. การตรวจสอบฟังก์ชันหนึ่งต่อหนึ่ง", body: "เริ่มจาก f(a) = f(b)\nแก้สมการ\nถ้าได้ a = b แสดงว่าเป็นฟังก์ชันหนึ่งต่อหนึ่ง\nต้องพิจารณาโดเมนที่โจทย์กำหนดด้วย" },
+            { badge: "จุดที่ 4 📈", title: "4. ฟังก์ชันเพิ่มและฟังก์ชันลด", body: "ฟังก์ชันเพิ่ม: เมื่อ x เพิ่ม ค่า y เพิ่มตาม\nฟังก์ชันลด: เมื่อ x เพิ่ม ค่า y ลดลง\nกราฟสูงขึ้นจากซ้ายไปขวา = ฟังก์ชันเพิ่ม\nกราฟต่ำลงจากซ้ายไปขวา = ฟังก์ชันลด\nกราฟหลายช่วงต้องพิจารณาทีละช่วง" },
+            { badge: "จุดที่ 5 🔁", title: "5. อินเวอร์สของฟังก์ชัน", body: "วิธีหา\nเขียน y = f(x)\nสลับตำแหน่ง x และ y\nจัดสมการเพื่อหา y\nเขียนเป็น f⁻¹(x)\nข้อควรจำ\nf⁻¹(x) ไม่ใช่ 1/f(x)\nฟังก์ชันต้องเป็นหนึ่งต่อหนึ่งบนโดเมนที่กำหนด จึงจะมีอินเวอร์สเป็นฟังก์ชัน" },
+            { badge: "จุดที่ 6 ⭕", title: "6. วงกลม", body: "สมการมาตรฐาน: (x-h)² + (y-k)² = r²\nจุดศูนย์กลาง = (h,k)\nรัศมี = √r²\nเครื่องหมายในวงเล็บตรงข้ามกับพิกัดจุดศูนย์กลาง\nสมการทั่วไป: x² + y² + Ax + By + C = 0\nสมการทั่วไปต้องทำกำลังสองสมบูรณ์ก่อน (และตรวจ r² > 0)" },
+            { badge: "จุดที่ 7 🌙", title: "7. พาราโบลา", body: "สมการมาตรฐาน\nเปิดขึ้น/ลง: (x-h)² = 4c(y-k)\nเปิดขวา/ซ้าย: (y-k)² = 4c(x-h)\nสมบัติ\nจุดยอด = (h,k)\nเปิดขึ้น/ลง จุดโฟกัส = (h,k+c)\nเปิดขวา/ซ้าย จุดโฟกัส = (h+c,k)\nความยาวลาตัสเรกตัม = |4c|\nc เป็นบวกหรือลบ ใช้บอกทิศทางการเปิด" },
+            { badge: "จุดที่ 8 🌟", title: "8. พาราโบลาจุดยอด (0,0)", body: "x² = 4cy เปิดขึ้นหรือเปิดลง\ny² = 4cx เปิดขวาหรือเปิดซ้าย\nหา c โดยนำตัวเลขหน้า x หรือ y หาร 4\nถ้าไม่มี h และ k จุดยอดคือ (0,0)" }
+          ],
+          quiz: [
+            { id: "quiz_1", q: "กำหนดให้ f(x) = x + 2 และ g(x) = 2x จงหาค่า (f∘g)(1)", options: ["2", "4", "5", "6"], answer: 1, explain: "เพราะ g(1) = 2(1) = 2 และ f(2) = 2 + 2 = 4" },
+            { id: "quiz_2", q: "กำหนดให้ f(x) = 5x - 1 โดยโดเมนและโคโดเมนเป็นจำนวนจริง ฟังก์ชันนี้มีสมบัติตรงกับข้อใด", options: ["เป็นฟังก์ชันหนึ่งต่อหนึ่ง", "เป็นฟังก์ชันค่าคงที่", "เป็นฟังก์ชันหลายต่อหนึ่ง", "เป็นฟังก์ชันที่ไม่ทั่วถึง"], answer: 0, explain: "เพราะเมื่อค่า x แตกต่างกัน จะได้ค่า f(x) แตกต่างกัน (และบนจำนวนจริงยังเป็นฟังก์ชันทั่วถึงด้วย)" },
+            { id: "quiz_3", q: "กำหนดให้ y = -3x + 2 กราฟของฟังก์ชันนี้มีลักษณะอย่างไร", options: ["เป็นฟังก์ชันเพิ่ม", "เป็นฟังก์ชันลด", "เป็นฟังก์ชันค่าคงที่", "เป็นฟังก์ชันที่ไม่มีความชัน"], answer: 1, explain: "เพราะความชันเท่ากับ -3 ซึ่งเป็นจำนวนลบ ดังนั้นเมื่อค่า x เพิ่มขึ้น ค่า y จะลดลง" },
+            { id: "quiz_4", q: "กำหนดให้ f(x) = x + 4 จงหาอินเวอร์สของฟังก์ชัน f⁻¹(x)", options: ["x + 4", "4 - x", "x - 4", "4x"], answer: 2, explain: "เพราะให้ y = x + 4 แล้วสลับตัวแปรเป็น x = y + 4 จากนั้นจัดรูปจะได้ y = x - 4" },
+            { id: "quiz_5", q: "วงกลมมีสมการ (x - 2)² + (y - 3)² = 16 จงหารัศมีของวงกลม", options: ["2 หน่วย", "3 หน่วย", "4 หน่วย", "8 หน่วย"], answer: 2, explain: "เพราะสมการวงกลมมาตรฐานคือ (x - h)² + (y - k)² = r² ดังนั้น r² = 16 จึงได้ r = √16 = 4 หน่วย" },
+            { id: "quiz_6", q: "กำหนดให้พาราโบลามีสมการ x² = 8y จงหาพิกัดจุดยอดของพาราโบลา", options: ["(0,0)", "(0,2)", "(2,0)", "(0,8)"], answer: 0, explain: "เพราะสมการพาราโบลารูปมาตรฐานคือ x² = 4cy ซึ่งมีจุดยอดอยู่ที่จุดกำเนิด (0,0)" }
+          ],
+          gacha: [
+            { id: "gacha_1", label: "ข้อ 1️⃣", title: "กำหนดให้ f(x) = x + 2 และ g(x) = 2x จงหาค่า (f∘g)(1)", choices: ["2", "4", "5", "6"], answer: 1 },
+            { id: "gacha_2", label: "ข้อ 2️⃣", title: "กำหนดให้ f(x) = 5x - 1 โดยโดเมนและโคโดเมนเป็นจำนวนจริง ฟังก์ชันนี้มีสมบัติตรงกับข้อใด", choices: ["เป็นฟังก์ชันหนึ่งต่อหนึ่ง", "เป็นฟังก์ชันค่าคงที่", "เป็นฟังก์ชันหลายต่อหนึ่ง", "เป็นฟังก์ชันที่ไม่ทั่วถึง"], answer: 0 },
+            { id: "gacha_3", label: "ข้อ 3️⃣", title: "กำหนดให้ y = -3x + 2 กราฟของฟังก์ชันนี้มีลักษณะอย่างไร", choices: ["เป็นฟังก์ชันเพิ่ม", "เป็นฟังก์ชันลด", "เป็นฟังก์ชันค่าคงที่", "เป็นฟังก์ชันที่ไม่มีความชัน"], answer: 1 },
+            { id: "gacha_4", label: "ข้อ 4️⃣", title: "กำหนดให้ f(x) = x + 4 จงหาอินเวอร์สของฟังก์ชัน f⁻¹(x)", choices: ["x + 4", "4 - x", "x - 4", "4x"], answer: 2 },
+            { id: "gacha_5", label: "ข้อ 5️⃣", title: "วงกลมมีสมการ (x - 2)² + (y - 3)² = 16 จงหารัศมีของวงกลม", choices: ["2 หน่วย", "3 หน่วย", "4 หน่วย", "8 หน่วย"], answer: 2 },
+            { id: "gacha_6", label: "ข้อ 6️⃣", title: "กำหนดให้พาราโบลามีสมการ x² = 8y จงหาพิกัดจุดยอดของพาราโบลา", choices: ["(0,0)", "(0,2)", "(2,0)", "(0,8)"], answer: 0 }
+          ],
+          exam: [
+            { id: "exam_1", q: "โดเมนและเรนจ์ — กำหนดให้ f(x) = √(x - 4) โดเมนของฟังก์ชันคือข้อใด", options: ["x ≥ 0", "x ≥ 4", "x ≤ 4", "x ≠ 4"], answer: 1, explain: "เพราะค่าภายในเครื่องหมายรากที่สองต้องมีค่ามากกว่าหรือเท่ากับศูนย์ ดังนั้น x - 4 ≥ 0 จึงได้ x ≥ 4" },
+            { id: "exam_2", q: "การหาค่าฟังก์ชัน — กำหนดให้ f(x) = 3x² - 2x + 1 จงหาค่า f(2)", options: ["5", "7", "9", "11"], answer: 2, explain: "เพราะ f(2) = 3(2)² - 2(2) + 1 = 12 - 4 + 1 = 9" },
+            { id: "exam_3", q: "ฟังก์ชันประกอบ — กำหนดให้ f(x) = 2x + 3 และ g(x) = x² จงหาค่า (f∘g)(2)", options: ["7", "9", "11", "13"], answer: 2, explain: "เพราะ g(2) = 2² = 4 และ f(4) = 2(4) + 3 = 11" },
+            { id: "exam_4", q: "การตรวจสอบฟังก์ชัน — กำหนดให้ r = {(1,2), (2,3), (1,4), (3,5)} ความสัมพันธ์นี้เป็นฟังก์ชันหรือไม่", options: ["เป็นฟังก์ชัน เพราะมีสมาชิกทั้งหมด 4 คู่", "เป็นฟังก์ชัน เพราะสมาชิกตัวหน้าไม่ซ้ำกัน", "ไม่เป็นฟังก์ชัน เพราะ x = 1 มีค่า y ได้ 2 ค่า", "ไม่เป็นฟังก์ชัน เพราะสมาชิกตัวหลังมีค่าต่างกัน"], answer: 2, explain: "เพราะฟังก์ชันต้องกำหนดให้สมาชิกตัวหน้าแต่ละตัวจับคู่กับสมาชิกตัวหลังได้เพียงค่าเดียว" },
+            { id: "exam_5", q: "ฟังก์ชันหนึ่งต่อหนึ่ง — กำหนดให้ f(x) = 3x + 2 โดยโดเมนและโคโดเมนเป็นจำนวนจริง ฟังก์ชันนี้มีสมบัติตรงกับข้อใด", options: ["เป็นฟังก์ชันหนึ่งต่อหนึ่ง", "เป็นฟังก์ชันค่าคงที่", "เป็นฟังก์ชันหลายต่อหนึ่ง", "ไม่เป็นฟังก์ชันทั่วถึง"], answer: 0, explain: "เพราะเมื่อค่า x แตกต่างกัน จะได้ค่า f(x) แตกต่างกัน (และบนจำนวนจริงยังเป็นฟังก์ชันทั่วถึงด้วย)" },
+            { id: "exam_6", q: "อินเวอร์สของฟังก์ชัน — กำหนดให้ f(x) = 2x + 6 จงหาอินเวอร์สของฟังก์ชัน f⁻¹(x)", options: ["(x + 6)/2", "(x - 6)/2", "2x - 6", "2x + 6"], answer: 1, explain: "เพราะให้ y = 2x + 6 แล้วสลับตัวแปรและจัดรูป จะได้ x = 2y + 6 ดังนั้น y = (x - 6)/2" },
+            { id: "exam_7", q: "ฟังก์ชันเพิ่มและฟังก์ชันลด — กำหนดให้ f(x) = -4x + 5 ฟังก์ชันนี้เป็นฟังก์ชันชนิดใด", options: ["ฟังก์ชันเพิ่ม", "ฟังก์ชันลด", "ฟังก์ชันคงตัว", "ฟังก์ชันที่ไม่มีความชัน"], answer: 1, explain: "เพราะสัมประสิทธิ์ของ x เท่ากับ -4 ซึ่งเป็นจำนวนลบ ดังนั้นเมื่อ x เพิ่มขึ้น ค่า y จะลดลง" },
+            { id: "exam_8", q: "สมการวงกลม — กำหนดให้วงกลมมีสมการ (x - 3)² + (y + 2)² = 25 จุดศูนย์กลางและรัศมีของวงกลมคือข้อใด", options: ["จุดศูนย์กลาง (3, 2) รัศมี 5", "จุดศูนย์กลาง (-3, 2) รัศมี 5", "จุดศูนย์กลาง (3, -2) รัศมี 5", "จุดศูนย์กลาง (3, -2) รัศมี 25"], answer: 2, explain: "เพราะสมการวงกลมมาตรฐานคือ (x - h)² + (y - k)² = r² ดังนั้นจุดศูนย์กลางคือ (3, -2) และรัศมีคือ √25 = 5" },
+            { id: "exam_9", q: "สมการพาราโบลา — กำหนดให้พาราโบลามีสมการ x² = 16y เมื่อเปรียบเทียบกับสมการมาตรฐาน x² = 4cy จงหาค่า c", options: ["2", "4", "8", "16"], answer: 1, explain: "เพราะ 4c = 16 ดังนั้น c = 16/4 = 4" },
+            { id: "exam_10", q: "จุดยอดพาราโบลา — กำหนดให้พาราโบลามีสมการ (x - 2)² = 12(y - 3) จงหาพิกัดจุดยอดของพาราโบลา", options: ["(2, 3)", "(-2, 3)", "(2, -3)", "(3, 2)"], answer: 0, explain: "เพราะสมการพาราโบลารูปมาตรฐานคือ (x - h)² = 4c(y - k) ดังนั้นจุดยอดคือ (h, k) = (2, 3)" }
+          ],
+          progress: {
+            quizRoundSeed: "q_extra_v1",
+            gachaRoundSeed: "g_extra_v1",
+            examRoundSeed: "e_extra_v1",
+            quizAnswers: {},
+            gachaAnswers: {},
+            examAnswers: {},
+            examSubmitted: null
+          }
+        }
+      }
+    };
+
+    const stripPrefix = s => String(s ?? "").replace(/^[กขคง]\.\s*/, "");
+
+    function sanitizeData(raw) {
+      const merged = structuredClone(INITIAL_DATA);
+      if (raw && typeof raw === "object") {
+        if (raw.siteTitle) merged.siteTitle = String(raw.siteTitle);
+        if (raw.siteSubtitle) merged.siteSubtitle = String(raw.siteSubtitle);
+        if (raw.theme && typeof raw.theme === "object") merged.theme = { ...merged.theme, ...raw.theme };
+        const srcTopic = raw.topicData?.["หัวข้อที่ 1"];
+        if (srcTopic && typeof srcTopic === "object") {
+          const dst = merged.topicData["หัวข้อที่ 1"];
+          if (srcTopic.welcomeMessage) dst.welcomeMessage = String(srcTopic.welcomeMessage);
+          if (Array.isArray(srcTopic.summaryCards)) dst.summaryCards = srcTopic.summaryCards;
+          if (Array.isArray(srcTopic.quiz)) dst.quiz = srcTopic.quiz.map(q => ({ ...q, options: (q.options || []).map(stripPrefix) }));
+          if (Array.isArray(srcTopic.gacha)) dst.gacha = srcTopic.gacha.map(g => ({ ...g, choices: (g.choices || []).map(stripPrefix) }));
+          if (Array.isArray(srcTopic.exam)) dst.exam = srcTopic.exam.map(e => ({ ...e, options: (e.options || []).map(stripPrefix) }));
+          if (srcTopic.progress && typeof srcTopic.progress === "object") dst.progress = { ...dst.progress, ...srcTopic.progress };
+        }
+      }
+      merged.topics = ["หัวข้อที่ 1"];
+      merged.activeTopic = "หัวข้อที่ 1";
+      delete merged.ownerPin;
+      return merged;
+    }
+
+    function encodeState(obj) {
+      const clean = sanitizeData(obj);
+      const bytes = new TextEncoder().encode(JSON.stringify(clean));
+      let bin = "";
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeHashState() {
+      const m = (location.hash || "").match(/#s=([A-Za-z0-9\-_]+)/);
+      if (!m) return null;
+      try {
+        let b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch { return null; }
+    }
+
+    function loadState() {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch {}
+      const hashState = decodeHashState();
+      const base = sanitizeData(hashState || saved || INITIAL_DATA);
+      const pin = saved?.ownerPin || DEFAULT_PIN;
+      return { data: base, pin, mode: "summary", unlocked: false, currentGachaIndex: 0 };
+    }
+
+    const state = loadState();
+    const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state.data, ownerPin: state.pin })); } catch {} };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function applyTheme() {
+      const t = state.data.theme;
+      const r = document.documentElement.style;
+      r.setProperty("--primary", t.primary || "#fff3b8");
+      r.setProperty("--accent", t.accent || "#e59ab8");
+      r.setProperty("--bg", t.bg || "#f6f2ff");
+      r.setProperty("--text", t.text || "#474747");
+      r.setProperty("--card", t.card || "#ffffff");
+      r.setProperty("--font", t.font || "'Noto Sans Thai', 'Inter', sans-serif");
+      document.body.style.backgroundImage = t.bgImage ? `url("${t.bgImage}")` : "";
+      document.body.style.backgroundSize = t.bgImage ? "cover" : "";
+    }
+
+    const topic = () => state.data.topicData["หัวข้อที่ 1"];
+    const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+    function renderHeader() {
+      applyTheme();
+      document.title = "Math Study Hub";
+      document.getElementById("siteTitle").textContent = state.data.siteTitle;
+      document.getElementById("siteSubtitle").textContent = state.data.siteSubtitle;
+      document.getElementById("welcomeBanner").textContent = topic().welcomeMessage;
+      const p = topic().progress;
+      const qScore = topic().quiz.filter(q => p.quizAnswers[q.id] === q.answer).length;
+      const gScore = topic().gacha.filter(g => p.gachaAnswers[g.id] === g.answer).length;
+      const eScore = topic().exam.filter(e => p.examAnswers[e.id] === e.answer).length;
+      document.getElementById("scoreSummary").textContent = `ควิซ ${qScore}/${topic().quiz.length} • กาชา ${gScore}/${topic().gacha.length} • ข้อสอบ ${eScore}/${topic().exam.length}`;
+      document.querySelectorAll("#modeTabs button").forEach(btn => btn.classList.toggle("active", btn.dataset.mode === state.mode));
+    }
+
+    function renderView() {
+      const el = document.getElementById("appView");
+      const t = topic(), p = t.progress;
+
+      if (state.mode === "summary") {
+        el.innerHTML = `<div class="grid">${t.summaryCards.map(c => `<div class="card"><span class="badge">${esc(c.badge)}</span><h3>${esc(c.title)}</h3><p class="pre">${esc(c.body)}</p></div>`).join("")}</div>`;
+        return;
+      }
+      if (state.mode === "quiz") {
+        el.innerHTML = t.quiz.map((q, idx) => {
+          const picked = p.quizAnswers[q.id];
+          return `<div class="card"><span class="badge">ข้อ ${idx + 1}</span><h3>${esc(q.q)}</h3>${q.options.map((opt, i) => {
+            let cls = "choice";
+            if (picked !== undefined) cls += i === q.answer ? " ok" : (i === picked ? " bad" : "");
+            return `<button class="${cls}" data-qid="${esc(q.id)}" data-idx="${i}">${esc(stripPrefix(opt))}</button>`;
+          }).join("")}${picked !== undefined ? `<div class="note">${picked === q.answer ? "ถูกต้อง!" : "ยังไม่ถูก"} — ${esc(q.explain || "")}</div>` : ""}</div>`;
+        }).join("");
+        el.querySelectorAll("button[data-qid]").forEach(btn => btn.onclick = () => { p.quizAnswers[btn.dataset.qid] = Number(btn.dataset.idx); saveState(); render(); });
+        return;
+      }
+      if (state.mode === "gacha") {
+        const g = t.gacha[state.currentGachaIndex % t.gacha.length], picked = p.gachaAnswers[g.id];
+        el.innerHTML = `<div class="gacha-stage"><div class="badge">${esc(g.label)}</div><h2>${esc(g.title)}</h2><div class="row" style="justify-content:center;margin-top:12px;"><button id="spinGachaBtn" class="primary">สุ่มข้อใหม่</button></div></div><div class="card">${g.choices.map((c, i) => {
+          let cls = "choice";
+          if (picked !== undefined) cls += i === g.answer ? " ok" : (i === picked ? " bad" : "");
+          return `<button class="${cls}" data-gid="${esc(g.id)}" data-idx="${i}">${esc(stripPrefix(c))}</button>`;
+        }).join("")}${picked !== undefined ? `<div class="note">${picked === g.answer ? "เก่งมาก! ตอบถูก" : `เฉลย: ${esc(stripPrefix(g.choices[g.answer]))}`}</div>` : ""}</div>`;
+        document.getElementById("spinGachaBtn").onclick = () => { state.currentGachaIndex = Math.floor(Math.random() * t.gacha.length); render(); };
+        el.querySelectorAll("button[data-gid]").forEach(btn => btn.onclick = () => { p.gachaAnswers[btn.dataset.gid] = Number(btn.dataset.idx); saveState(); render(); });
+        return;
+      }
+      if (state.mode === "exam") {
+        const submitted = Boolean(p.examSubmitted), score = t.exam.filter(e => p.examAnswers[e.id] === e.answer).length;
+        el.innerHTML = `${submitted ? `<div class="card"><h3>ผลสอบ: ${score} / ${t.exam.length}</h3></div>` : ""}${t.exam.map((e, idx) => {
+          const picked = p.examAnswers[e.id];
+          return `<div class="card"><span class="badge">ข้อ ${idx + 1}</span><h3>${esc(e.q)}</h3>${e.options.map((opt, i) => {
+            let cls = "choice";
+            if (submitted) cls += i === e.answer ? " ok" : (i === picked ? " bad" : "");
+            else if (picked === i) cls += " active";
+            return `<button class="${cls}" data-eid="${esc(e.id)}" data-idx="${i}">${esc(stripPrefix(opt))}</button>`;
+          }).join("")}${submitted && e.explain ? `<div class="note">${esc(e.explain)}</div>` : ""}</div>`;
+        }).join("")}<div class="row"><button id="submitExamBtn" class="primary">ส่งคำตอบ</button><button id="resetExamBtn">ล้างคำตอบ</button></div>`;
+        el.querySelectorAll("button[data-eid]").forEach(btn => btn.onclick = () => { if (p.examSubmitted) return; p.examAnswers[btn.dataset.eid] = Number(btn.dataset.idx); saveState(); render(); });
+        document.getElementById("submitExamBtn").onclick = () => { p.examSubmitted = new Date().toISOString(); saveState(); render(); };
+        document.getElementById("resetExamBtn").onclick = () => { p.examAnswers = {}; p.examSubmitted = null; saveState(); render(); };
+      }
+    }
+
+    function renderOwner() {
+      const panel = document.getElementById("ownerPanel");
+      if (!state.unlocked) { panel.style.display = "none"; return; }
+      panel.style.display = "block";
+      const t = topic(), th = state.data.theme;
+      panel.innerHTML = `
+        <h3>โหมดเจ้าของ (หัวข้อที่ 1)</h3>
+        <div class="sub-card"><strong>หัวข้อเว็บ & ข้อความต้อนรับ</strong>
+          <label>ชื่อเว็บ<input id="ownerSiteTitle" value="${esc(state.data.siteTitle)}" /></label>
+          <label>คำโปรย<input id="ownerSiteSubtitle" value="${esc(state.data.siteSubtitle)}" /></label>
+          <label>ข้อความต้อนรับ<input id="ownerWelcome" value="${esc(t.welcomeMessage)}" /></label>
+        </div>
+        <div class="sub-card"><strong>ปรับสีและธีม</strong>
+          <div class="color-grid">
+            <label>สีหลัก<input type="color" id="themePrimary" value="${esc(th.primary)}" /></label>
+            <label>สีเน้น<input type="color" id="themeAccent" value="${esc(th.accent)}" /></label>
+            <label>สีพื้นหลัง<input type="color" id="themeBg" value="${esc(th.bg)}" /></label>
+            <label>สีตัวอักษร<input type="color" id="themeText" value="${esc(th.text)}" /></label>
+            <label>สีการ์ด<input type="color" id="themeCard" value="${esc(th.card)}" /></label>
+          </div>
+          <label>ลิงก์ภาพพื้นหลัง<input id="themeBgImage" value="${esc(th.bgImage || "")}" placeholder="https://..." /></label>
+          <div class="row" style="margin-top:10px;"><button id="saveThemeBtn" class="primary">บันทึกสี/ธีม</button></div>
+        </div>
+        <div class="sub-card"><strong>เพิ่มการ์ดสรุปบทเรียนใหม่</strong>
+          <label>ป้ายกำกับ<input id="newCardBadge" placeholder="จุดที่ 9 ✨" /></label>
+          <label>หัวข้อการ์ด<input id="newCardTitle" placeholder="9. ภาคตัดกรวยเพิ่มเติม" /></label>
+          <label>เนื้อหาสรุป<textarea id="newCardBody" rows="3"></textarea></label>
+          <div class="row" style="margin-top:10px;"><button id="addCardBtn" class="primary">+ เพิ่มการ์ดสรุป</button></div>
+        </div>
+        <div class="sub-card"><strong>เพิ่มคำถามใหม่</strong>
+          <label>หมวด<select id="newQMode"><option value="quiz">ควิซ</option><option value="exam">แนวข้อสอบ</option></select></label>
+          <label>โจทย์<input id="newQText" /></label>
+          <label>ตัวเลือก (คั่นด้วย |)<input id="newQOptions" placeholder="ตัวเลือก 1 | ตัวเลือก 2 | ตัวเลือก 3 | ตัวเลือก 4" /></label>
+          <label>ข้อที่ถูก (0-3)<input id="newQAnswer" type="number" min="0" value="0" /></label>
+          <label>คำอธิบายเฉลย<input id="newQExplain" /></label>
+          <div class="row" style="margin-top:10px;"><button id="addQBtn" class="primary">+ เพิ่มคำถาม</button></div>
+        </div>
+        <div class="sub-card"><strong>ความปลอดภัย & ความคืบหน้า</strong>
+          <label>เปลี่ยน PIN<input id="ownerPinInput" value="${esc(state.pin)}" /></label>
+          <div class="row" style="margin-top:12px;">
+            <button id="saveOwnerBtn" class="primary">บันทึกข้อมูล/PIN</button>
+            <button id="resetAllBtn" class="danger">รีเซ็ตความคืบหน้า</button>
+            <button id="lockOwnerBtn">ล็อกโหมดเจ้าของ</button>
+          </div>
+        </div>`;
+      document.getElementById("saveThemeBtn").onclick = () => {
+        state.data.theme = { ...state.data.theme, primary: themePrimary.value, accent: themeAccent.value, bg: themeBg.value, text: themeText.value, card: themeCard.value, bgImage: themeBgImage.value.trim() };
+        saveState(); showToast("อัปเดตสีและธีมแล้ว"); render();
+      };
+      document.getElementById("addCardBtn").onclick = () => {
+        const badge = newCardBadge.value.trim() || `จุดที่ ${t.summaryCards.length + 1} ✨`;
+        const title = newCardTitle.value.trim(), body = newCardBody.value.trim();
+        if (!title || !body) return showToast("กรอกหัวข้อและเนื้อหาก่อนนะ");
+        t.summaryCards.push({ badge, title, body }); saveState(); showToast("เพิ่มการ์ดสรุปแล้ว"); state.mode = "summary"; render();
+      };
+      document.getElementById("addQBtn").onclick = () => {
+        const mode = newQMode.value, q = newQText.value.trim();
+        const opts = newQOptions.value.split("|").map(s => stripPrefix(s.trim())).filter(Boolean);
+        const answer = Math.max(0, Math.min(opts.length - 1, Number(newQAnswer.value) || 0));
+        if (!q || opts.length < 2) return showToast("กรอกโจทย์และตัวเลือกอย่างน้อย 2 ข้อ");
+        t[mode].push({ id: `${mode}_${Date.now()}`, q, options: opts, answer, explain: newQExplain.value.trim() });
+        saveState(); showToast("เพิ่มคำถามแล้ว"); state.mode = mode; render();
+      };
+      document.getElementById("saveOwnerBtn").onclick = () => {
+        state.data.siteTitle = ownerSiteTitle.value.trim() || INITIAL_DATA.siteTitle;
+        state.data.siteSubtitle = ownerSiteSubtitle.value.trim() || INITIAL_DATA.siteSubtitle;
+        t.welcomeMessage = ownerWelcome.value;
+        if (ownerPinInput.value.trim()) state.pin = ownerPinInput.value.trim();
+        saveState(); showToast("บันทึกแล้ว"); render();
+      };
+      document.getElementById("resetAllBtn").onclick = () => { t.progress.quizAnswers = {}; t.progress.gachaAnswers = {}; t.progress.examAnswers = {}; t.progress.examSubmitted = null; saveState(); showToast("ล้างความคืบหน้าแล้ว"); render(); };
+      document.getElementById("lockOwnerBtn").onclick = () => { state.unlocked = false; render(); };
+    }
+
+    const render = () => { renderHeader(); renderView(); renderOwner(); };
+    document.querySelectorAll("#modeTabs button").forEach(btn => btn.onclick = () => { state.mode = btn.dataset.mode; render(); });
+    document.getElementById("ownerToggleBtn").onclick = () => {
+      if (state.unlocked) { state.unlocked = false; render(); return; }
+      const entered = prompt("ใส่ PIN โหมดเจ้าของ:");
+      if (entered === state.pin) { state.unlocked = true; render(); } else if (entered !== null) showToast("PIN ไม่ถูกต้อง");
+    };
+    document.getElementById("shareBtn").onclick = async () => {
+      const encoded = encodeState(state.data);
+      const url = `${location.origin}${location.pathname}#s=${encoded}`;
+      history.replaceState(null, "", `#s=${encoded}`);
+      try { await navigator.clipboard.writeText(url); showToast("คัดลอกลิงก์ #s= แล้ว"); } catch { showToast("อัปเดตลิงก์ #s= บนแถบที่อยู่แล้ว"); }
+    };
+    render();
+  </script>
+</body>
+</html>
